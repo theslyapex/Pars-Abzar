@@ -15,6 +15,7 @@ class _PayrollPageState extends State<PayrollPage> {
   final _insurable = TextEditingController();
   final _taxable = TextEditingController();
   final _ceiling = TextEditingController(text: '۱۱۶٬۳۷۸٬۸۵۰');
+  final _deductions = TextEditingController(text: '۰');
   PayrollTaxYear _year = PayrollTaxYear.year1405;
   PayrollResult? _result;
   String? _error;
@@ -25,6 +26,7 @@ class _PayrollPageState extends State<PayrollPage> {
         grossPay: PayrollCalculator.parseAmount(_gross.text),
         insurablePay: PayrollCalculator.parseAmount(_insurable.text),
         taxablePay: PayrollCalculator.parseAmount(_taxable.text),
+        otherDeductions: PayrollCalculator.parseAmount(_deductions.text),
         insuranceCeiling: PayrollCalculator.parseAmount(_ceiling.text),
         rules: PayrollRules.forYear(_year),
       );
@@ -46,6 +48,7 @@ class _PayrollPageState extends State<PayrollPage> {
     _insurable.dispose();
     _taxable.dispose();
     _ceiling.dispose();
+    _deductions.dispose();
     super.dispose();
   }
 
@@ -83,6 +86,8 @@ class _PayrollPageState extends State<PayrollPage> {
           _field(_taxable, 'جمع اقلام مشمول مالیات (تومان)', 'مبنای محاسبه مالیات حقوق'),
           const SizedBox(height: 12),
           _field(_ceiling, 'سقف ماهانه دستمزد مشمول بیمه (تومان)', 'قابل ویرایش بر اساس بخشنامه سال'),
+          const SizedBox(height: 12),
+          _field(_deductions, 'سایر کسورات ماهانه (تومان)', 'اختیاری، پیش‌فرض صفر'),
           const SizedBox(height: 10),
           _notice(context, rules.note, rules.isFinal),
           const SizedBox(height: 10),
@@ -147,6 +152,7 @@ class _PayrollPageState extends State<PayrollPage> {
           _line('مبنای واقعی محاسبه بیمه', result.insuranceBase),
           _line('بیمه سهم کارمند (۷٪)', result.employeeInsurance),
           _line('مالیات حقوق', result.incomeTax),
+          _line('سایر کسورات', result.otherDeductions),
           const Divider(),
           _line('بیمه سهم کارفرما (۲۳٪)', result.employerInsurance),
           _line('هزینه کل کارفرما', result.employerCost, bold: true),
