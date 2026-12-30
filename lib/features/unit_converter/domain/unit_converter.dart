@@ -71,6 +71,7 @@ abstract final class UnitConverter {
         'k' => value - 273.15,
         _ => throw ArgumentError('واحد مبدأ دما معتبر نیست.'),
       };
+      if (celsius < -273.15) throw ArgumentError('دما نمی‌تواند پایین‌تر از صفر مطلق باشد.');
       return switch (to.id) {
         'c' => celsius,
         'f' => celsius * 9 / 5 + 32,
