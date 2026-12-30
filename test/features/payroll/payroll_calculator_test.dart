@@ -77,6 +77,14 @@ void main() {
       expect(result.seniorityAllowance, 1000000);
     });
 
+    test('1405 statutory wage parameters include updated housing allowance', () {
+      expect(PayrollRules.year1405.dailyMinimumWage, 554185);
+      expect(PayrollRules.year1405.monthlyFoodAllowance, 2200000);
+      expect(PayrollRules.year1405.monthlyHousingAllowance, 3000000);
+      expect(PayrollRules.year1405.monthlyMarriageAllowance, 500000);
+      expect(PayrollRules.year1405.childAllowancePerChild, 1662555);
+    });
+
     test('insurance ceiling scales with actual payroll days', () {
       expect(PayrollRules.year1405.insuranceCeilingForDays(30), 116378850);
       expect(PayrollRules.year1405.insuranceCeilingForDays(31), 120258145);
@@ -111,6 +119,17 @@ void main() {
       final expectedHourly = (30000000 / 30 / 7.33).round();
       expect(result.hourlyWage, expectedHourly);
       expect(result.overtimePay, (expectedHourly * 1.4 * 2).round());
+    });
+
+    test('work-related premiums are included in the insurable base', () {
+      final result = PayrollCalculator.calculateDetailed(input(
+        basic: 30000000,
+        overtime: 1,
+        night: 1,
+        friday: 1,
+        shift: PayrollShiftType.morningEvening,
+      ));
+      expect(result.insurablePay, 30000000 + result.overtimePay + result.nightPremium + result.fridayPremium + result.shiftPremium);
     });
 
     test('non-shift night premium is 35 percent', () {
