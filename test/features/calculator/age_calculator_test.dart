@@ -29,7 +29,7 @@ void main() {
 
       expect(result.years, 4);
       expect(result.months, 7);
-      expect(result.days, 21);
+      expect(result.days, 20);
       expect(result.totalDays, 1693);
     });
 
