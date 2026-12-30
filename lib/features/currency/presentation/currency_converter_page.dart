@@ -186,7 +186,7 @@ class _CurrencyConverterPageState extends State<CurrencyConverterPage> {
                   const Divider(height: 24),
                   Text(_rates!.isStale
                     ? 'نرخ ذخیره‌شده قدیمی است. برای دریافت نرخ جدید، به‌روزرسانی را بزن.'
-                    : 'آخرین به‌روزرسانی: ${DateFormat('yyyy/MM/dd – HH:mm', 'fa').format(_rates!.lastUpdated.toLocal())}',
+                    : "آخرین به‌روزرسانی: ${PersianDigits.convert(DateFormat('yyyy/MM/dd – HH:mm').format(_rates!.lastUpdated.toLocal()))}",
                     style: Theme.of(context).textTheme.bodySmall),
                 ],
                 if (_mode == _RateMode.manual)
