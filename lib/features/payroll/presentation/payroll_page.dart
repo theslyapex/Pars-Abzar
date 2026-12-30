@@ -258,7 +258,7 @@ class _PayrollPageState extends State<PayrollPage> {
 
   Widget _results(BuildContext context, PayrollResult result) {
     final style = Theme.of(context).textTheme;
-    final belowMinimum = result.daysInMonthMinimumWarning;
+    final belowMinimum = result.basicWage < result.minimumWage;
     return Card(
       child: Padding(
         padding: const EdgeInsets.all(18),
@@ -272,7 +272,13 @@ class _PayrollPageState extends State<PayrollPage> {
                 fontWeight: FontWeight.bold,
               )),
           const Divider(height: 26),
-          _line('حقوق پایه و سنوات', result.taxYear.dailyMinimumWage == 0 ? 0 : result.grossPay - result.overtimePay - result.nightPremium - result.fridayPremium - result.shiftPremium),
+          _line('حقوق پایه', result.basicWage),
+          _line('پایه سنوات', result.seniorityAllowance),
+          _line('کمک‌هزینه مسکن', result.housingAllowance),
+          _line('بن و اقلام مصرفی', result.foodAllowance),
+          _line('حق تأهل', result.marriageAllowance),
+          _line('حق اولاد', result.childAllowance),
+          _line('سایر مزایا', result.otherBenefits),
           _line('اضافه‌کاری با ضریب ۱٫۴', result.overtimePay),
           _line('فوق‌العاده شب‌کاری ۳۵٪', result.nightPremium),
           _line('فوق‌العاده جمعه‌کاری ۴۰٪', result.fridayPremium),
@@ -282,7 +288,8 @@ class _PayrollPageState extends State<PayrollPage> {
           _line('مبنای مشمول بیمه', result.insurablePay),
           _line('سقف بیمه متناسب با روزهای ماه', result.insuranceCeiling),
           _line('بیمه سهم کارمند ۷٪', result.employeeInsurance),
-          _line('درآمد مشمول مالیات پس از کسر مجاز', result.taxablePay),
+          _line('جمع درآمد مشمول مالیات پیش از کسور', result.taxableGross),
+          _line('درآمد مشمول مالیات پس از کسر ۲/۷ بیمه', result.taxablePay),
           _line('مالیات حقوق', result.incomeTax),
           _line('سایر کسورات', result.otherDeductions),
           const Divider(),
