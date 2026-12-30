@@ -160,8 +160,11 @@ abstract final class PayrollCalculator {
       final index = persian.indexOf(char);
       return index >= 0 ? '$index' : '${arabicIndic.indexOf(char)}';
     });
-    normalized = normalized.replaceAll(RegExp(r'[^0-9]'), '');
+    normalized = normalized.replaceAll('٬', '').replaceAll(',', '').replaceAll('،', '').replaceAll(' ', '');
     if (normalized.isEmpty) return 0;
+    if (RegExp(r'[^0-9]').hasMatch(normalized)) {
+      throw ArgumentError('مبلغ را فقط با رقم وارد کنید.');
+    }
     final value = int.tryParse(normalized);
     if (value == null) throw ArgumentError('عدد واردشده معتبر نیست.');
     return value;
