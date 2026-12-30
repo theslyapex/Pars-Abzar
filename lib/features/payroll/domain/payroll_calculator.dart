@@ -97,7 +97,7 @@ class PayrollInput {
     this.daysInMonth = 30,
     this.basicWage = 16625550,
     this.seniorityAllowance = 0,
-    this.housingAllowance = 900000,
+    this.housingAllowance = 3000000,
     this.foodAllowance = 2200000,
     this.marriageAllowance = 0,
     this.childAllowance = 0,
