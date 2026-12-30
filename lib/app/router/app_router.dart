@@ -1,7 +1,7 @@
 import 'package:go_router/go_router.dart';
 import '../../features/about/presentation/about_page.dart';
-import '../../features/calculator/presentation/percentage_page.dart';
 import '../../features/calculator/presentation/age_page.dart';
+import '../../features/calculator/presentation/percentage_page.dart';
 import '../../features/home/presentation/home_page.dart';
 import '../../features/settings/presentation/settings_page.dart';
 import '../../features/splash/presentation/splash_page.dart';
