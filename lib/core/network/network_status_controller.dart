@@ -19,7 +19,7 @@ final networkStatusProvider =
 
 class NetworkStatusController extends StateNotifier<NetworkStatus>
     with WidgetsBindingObserver {
-  NetworkStatusController({InternetProbe? probe})
+  NetworkStatusController({InternetProbe? probe, bool startImmediately = true})
       : _probe = probe,
         super(NetworkStatus.checking) {
     WidgetsBinding.instance.addObserver(this);
@@ -27,7 +27,7 @@ class NetworkStatusController extends StateNotifier<NetworkStatus>
       const Duration(seconds: 30),
       (_) => checkNow(),
     );
-    unawaited(checkNow());
+    if (startImmediately) unawaited(checkNow());
   }
 
   final InternetProbe? _probe;
