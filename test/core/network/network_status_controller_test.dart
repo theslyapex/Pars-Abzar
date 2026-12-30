@@ -8,7 +8,7 @@ void main() {
 
   group('NetworkStatusController', () {
     test('reports online when the injected probe succeeds', () async {
-      final controller = NetworkStatusController(probe: () async => true);
+      final controller = NetworkStatusController(probe: () async => true, startImmediately: false);
       await controller.checkNow();
 
       expect(controller.state, NetworkStatus.online);
@@ -16,7 +16,7 @@ void main() {
     });
 
     test('reports offline when the injected probe fails', () async {
-      final controller = NetworkStatusController(probe: () async => false);
+      final controller = NetworkStatusController(probe: () async => false, startImmediately: false);
       await controller.checkNow();
 
       expect(controller.state, NetworkStatus.offline);
@@ -44,6 +44,7 @@ void main() {
     test('converts an unexpected probe error to offline', () async {
       final controller = NetworkStatusController(
         probe: () async => throw StateError('probe failed'),
+        startImmediately: false,
       );
       await controller.checkNow();
 
