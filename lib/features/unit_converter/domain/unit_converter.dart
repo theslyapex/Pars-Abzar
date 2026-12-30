@@ -79,7 +79,9 @@ abstract final class UnitConverter {
         _ => throw ArgumentError('واحد مقصد دما معتبر نیست.'),
       };
     }
-    return value * from.toBaseFactor / to.toBaseFactor;
+    final converted = value * from.toBaseFactor / to.toBaseFactor;
+    if (!converted.isFinite) throw ArgumentError('نتیجه تبدیل خارج از محدوده قابل محاسبه است.');
+    return converted;
   }
 
   static double? parse(String input) {
@@ -97,7 +99,7 @@ abstract final class UnitConverter {
 
   static String format(double value) {
     if (!value.isFinite) return '—';
-    final fixed = value.toStringAsFixed(8);
+    final fixed = value.toStringAsFixed(12);
     final trimmed = fixed.replaceFirst(RegExp(r'\.0+$'), '').replaceFirst(RegExp(r'(\.\d*?)0+$'), r'$1');
     return trimmed == '-0' ? '0' : trimmed;
   }
