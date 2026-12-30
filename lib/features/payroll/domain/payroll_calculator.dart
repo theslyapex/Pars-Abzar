@@ -138,6 +138,13 @@ class PayrollInput {
 class PayrollResult {
   const PayrollResult({
     required this.grossPay,
+    required this.basicWage,
+    required this.seniorityAllowance,
+    required this.housingAllowance,
+    required this.foodAllowance,
+    required this.marriageAllowance,
+    required this.childAllowance,
+    required this.otherBenefits,
     required this.insurablePay,
     required this.taxableGross,
     required this.taxablePay,
@@ -161,6 +168,13 @@ class PayrollResult {
   });
 
   final int grossPay;
+  final int basicWage;
+  final int seniorityAllowance;
+  final int housingAllowance;
+  final int foodAllowance;
+  final int marriageAllowance;
+  final int childAllowance;
+  final int otherBenefits;
   final int insurablePay;
   final int taxableGross;
   final int taxablePay;
@@ -241,6 +255,7 @@ abstract final class PayrollCalculator {
         input.marriageAllowance +
         input.childAllowance +
         input.otherBenefits +
+        input.additionalInsurablePay +
         overtimePay +
         nightPremium +
         fridayPremium +
@@ -265,7 +280,7 @@ abstract final class PayrollCalculator {
     // is deductible from salary income for tax calculation.
     final insuranceTaxDeduction = (employeeInsurance * 2 / 7).round();
     final taxableGross = grossPay - input.taxExemptBenefits;
-    final taxablePay = (taxableGross - insuranceTaxDeduction).clamp(0, 1000000000000);
+    final taxablePay = (taxableGross - insuranceTaxDeduction).clamp(0, 1000000000000).toInt();
     final incomeTax = calculateProgressiveTax(taxablePay, input.rules);
 
     final netPay = grossPay - employeeInsurance - incomeTax - input.otherDeductions;
@@ -273,15 +288,22 @@ abstract final class PayrollCalculator {
       throw ArgumentError('مجموع کسورات از حقوق ناخالص بیشتر است.');
     }
 
-    final dailyWage = wageBasis / input.daysInMonth;
+    final dailyWage = wageBasis / 30;
     final annualBonusCap = input.rules.dailyMinimumWage * 90;
-    final fullYearBonus = (dailyWage * 60).round().clamp(0, annualBonusCap);
+    final fullYearBonus = (dailyWage * 60).round().clamp(0, annualBonusCap).toInt();
     final annualBonus = (fullYearBonus * input.serviceDaysForBonus / 365).round();
     final severance = (wageBasis * input.totalServiceDays / 365).round();
     final unusedLeavePay = (dailyWage * input.unusedLeaveDays).round();
 
     return PayrollResult(
       grossPay: grossPay,
+      basicWage: input.basicWage,
+      seniorityAllowance: input.seniorityAllowance,
+      housingAllowance: input.housingAllowance,
+      foodAllowance: input.foodAllowance,
+      marriageAllowance: input.marriageAllowance,
+      childAllowance: input.childAllowance,
+      otherBenefits: input.otherBenefits + input.additionalInsurablePay,
       insurablePay: insurablePay,
       taxableGross: taxableGross,
       taxablePay: taxablePay,
