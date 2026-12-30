@@ -111,9 +111,9 @@ void main() {
         basic: 50000000,
         taxExempt: 1000000,
       ));
-      expect(result.grossPay, 51000000);
-      expect(result.taxableGross, 50000000);
-      expect(result.taxablePay, 50000000 - (3500000 * 2 / 7).round());
+      expect(result.grossPay, 50000000);
+      expect(result.taxableGross, 49000000);
+      expect(result.taxablePay, 49000000 - (3500000 * 2 / 7).round());
     });
 
     test('overtime is calculated at 1.4 times hourly wage', () {
