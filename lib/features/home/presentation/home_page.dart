@@ -92,7 +92,7 @@ class HomePage extends ConsumerWidget {
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
                       Text(
-                        'ابزارهای کاربردی،\\nهمیشه همراهت',
+                        'ابزارهای کاربردی،\nهمیشه همراهت',
                         style: TextStyle(
                           color: Colors.white,
                           fontSize: 23,
