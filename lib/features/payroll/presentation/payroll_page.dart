@@ -129,7 +129,7 @@ class _PayrollPageState extends State<PayrollPage> {
             'حقوق پایه و مزایای ثابت',
             'مبنای محاسبه مزد، بیمه و مزایای قانونی',
             [
-              _field(_days, 'روزهای کارکرد ماه', '۳۰', money: false),
+              _field(_days, 'روزهای کارکرد ماه', '۳۰', money: false, suffix: 'روز'),
               _field(_basic, 'حقوق پایه ماهانه', '۱۶٬۶۲۵٬۵۵۰'),
               _field(_seniority, 'پایه سنوات ماهانه', '۰'),
               _field(_housing, 'کمک‌هزینه مسکن', '۳٬۰۰۰٬۰۰۰'),
@@ -148,10 +148,10 @@ class _PayrollPageState extends State<PayrollPage> {
                 subtitle: const Text('از جمله ۷۲۰ روز سابقه پرداخت بیمه و شرایط سنی یا تحصیلی فرزند'),
                 onChanged: (value) => setState(() { _childAllowanceEligible = value ?? false; _result = null; }),
               ),
-              _field(_childrenCount, 'تعداد فرزندان واجد شرایط', '۰', money: false),
+              _field(_childrenCount, 'تعداد فرزندان واجد شرایط', '۰', money: false, suffix: 'فرزند'),
               _field(_otherBenefits, 'سایر مزایای نقدی مشمول مالیات', '۰'),
               _field(_additionalInsurable, 'سایر اقلام مشمول بیمه (غیر از موارد بالا)', '۰'),
-              _field(_taxExempt, 'مزایای معاف از مالیات', '۰'),
+              _field(_taxExempt, 'بخش معاف از مالیات از اقلام فوق', 'مبلغی از مزایای واردشده، نه مبلغ اضافه',),
             ],
           ),
           _section(
@@ -182,9 +182,9 @@ class _PayrollPageState extends State<PayrollPage> {
             'این مبالغ جدا از حقوق خالص ماهانه نمایش داده می‌شوند',
             [
               _field(_deductions, 'سایر کسورات مجاز', '۰'),
-              _field(_bonusDays, 'روزهای کارکرد برای عیدی امسال', '۳۶۵', money: false),
-              _field(_serviceDays, 'کل روزهای سابقه برای سنوات', '۳۶۵', money: false),
-              _field(_leaveDays, 'روزهای مرخصی استفاده‌نشده', '۰', money: false),
+              _field(_bonusDays, 'روزهای کارکرد برای عیدی امسال', '۳۶۵', money: false, suffix: 'روز'),
+              _field(_serviceDays, 'کل روزهای سابقه برای سنوات', '۳۶۵', money: false, suffix: 'روز'),
+              _field(_leaveDays, 'روزهای مرخصی استفاده‌نشده', '۰', money: false, suffix: 'روز'),
               _field(_benefitBasis, 'مزد ماهانه مبنای عیدی، سنوات و مرخصی', 'خالی بماند تا از حقوق پایه و سنوات استفاده شود'),
             ],
           ),
@@ -239,6 +239,7 @@ class _PayrollPageState extends State<PayrollPage> {
     String hint, {
     bool money = true,
     bool decimal = false,
+    String? suffix,
   }) {
     return TextField(
       controller: controller,
@@ -252,7 +253,7 @@ class _PayrollPageState extends State<PayrollPage> {
       decoration: InputDecoration(
         labelText: label,
         hintText: hint,
-        suffixText: money ? 'تومان' : (decimal ? 'ساعت' : 'روز'),
+        suffixText: suffix ?? (money ? 'تومان' : (decimal ? 'ساعت' : null)),
         border: const OutlineInputBorder(),
         isDense: true,
       ),
@@ -300,7 +301,7 @@ class _PayrollPageState extends State<PayrollPage> {
           _line('حق تأهل', result.marriageAllowance),
           _line('حق اولاد', result.childAllowance),
           _line('سایر مزایا', result.otherBenefits),
-          _line('مزایای معاف از مالیات', result.taxExemptBenefits),
+          _line('از اقلام فوق، معاف از مالیات', result.taxExemptBenefits),
           _line('اضافه‌کاری با ضریب ۱٫۴', result.overtimePay),
           _line('فوق‌العاده شب‌کاری ۳۵٪', result.nightPremium),
           _line('فوق‌العاده جمعه‌کاری ۴۰٪', result.fridayPremium),
