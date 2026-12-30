@@ -1,8 +1,11 @@
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 
-class HomePage extends StatelessWidget {
+import '../../../core/network/network_status_controller.dart';
+
+class HomePage extends ConsumerWidget {
   const HomePage({super.key});
 
   static const _tools = [
@@ -39,8 +42,10 @@ class HomePage extends StatelessWidget {
   }
 
   @override
-  Widget build(BuildContext context) {
+  Widget build(BuildContext context, WidgetRef ref) {
     final colors = Theme.of(context).colorScheme;
+    final networkStatus = ref.watch(networkStatusProvider);
+
     return Directionality(
       textDirection: TextDirection.rtl,
       child: WillPopScope(
@@ -71,6 +76,8 @@ class HomePage extends StatelessWidget {
             child: ListView(
               padding: const EdgeInsets.fromLTRB(20, 12, 20, 28),
               children: [
+                _NetworkStatusIndicator(status: networkStatus),
+                const SizedBox(height: 14),
                 Container(
                   padding: const EdgeInsets.all(22),
                   decoration: BoxDecoration(
@@ -85,7 +92,7 @@ class HomePage extends StatelessWidget {
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
                       Text(
-                        'ابزارهای کاربردی،\nهمیشه همراهت',
+                        'ابزارهای کاربردی،\\nهمیشه همراهت',
                         style: TextStyle(
                           color: Colors.white,
                           fontSize: 23,
@@ -149,6 +156,57 @@ class HomePage extends StatelessWidget {
             ),
           ),
         ),
+      ),
+    );
+  }
+}
+
+class _NetworkStatusIndicator extends StatelessWidget {
+  const _NetworkStatusIndicator({required this.status});
+
+  final NetworkStatus status;
+
+  @override
+  Widget build(BuildContext context) {
+    final colors = Theme.of(context).colorScheme;
+    final (label, icon, color) = switch (status) {
+      NetworkStatus.checking => (
+          'در حال بررسی اتصال اینترنت…',
+          Icons.sync_rounded,
+          colors.onSurfaceVariant,
+        ),
+      NetworkStatus.online => (
+          'اتصال اینترنت برقرار است',
+          Icons.wifi_rounded,
+          Colors.green.shade700,
+        ),
+      NetworkStatus.offline => (
+          'اتصال اینترنت در دسترس نیست',
+          Icons.wifi_off_rounded,
+          colors.error,
+        ),
+    };
+
+    return Container(
+      padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 11),
+      decoration: BoxDecoration(
+        color: color.withValues(alpha: .09),
+        borderRadius: BorderRadius.circular(14),
+      ),
+      child: Row(
+        children: [
+          Icon(icon, size: 19, color: color),
+          const SizedBox(width: 9),
+          Expanded(
+            child: Text(
+              label,
+              style: Theme.of(context).textTheme.bodySmall?.copyWith(
+                    color: color,
+                    fontWeight: FontWeight.w600,
+                  ),
+            ),
+          ),
+        ],
       ),
     );
   }
