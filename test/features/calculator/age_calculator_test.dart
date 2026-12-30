@@ -30,17 +30,17 @@ void main() {
       expect(result.years, 4);
       expect(result.months, 7);
       expect(result.days, 21);
-      expect(result.totalDays, 1750);
+      expect(result.totalDays, 1693);
     });
 
     test('borrows days from the previous Solar Hijri month', () {
       final result = AgeCalculator.calculate(
-        birthDate: const SolarDate(1404, 6, 30),
-        today: DateTime(2026, 3, 20),
+        birthDate: const SolarDate(1404, 12, 20),
+        today: DateTime(2026, 3, 30),
       );
 
       expect(result.years, 0);
-      expect(result.months, 6);
+      expect(result.months, 0);
       expect(result.days, 20);
     });
 
