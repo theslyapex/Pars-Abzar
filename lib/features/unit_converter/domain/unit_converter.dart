@@ -157,6 +157,9 @@ abstract final class UnitConverter {
 
   static String format(double value) {
     if (!value.isFinite) return '—';
+    if (value != 0 && (value.abs() < 0.00000001 || value.abs() >= 1000000000000)) {
+      return value.toString();
+    }
     final fixed = value.toStringAsFixed(12);
     final trimmed = fixed.replaceFirst(RegExp(r'\.0+$'), '').replaceFirst(RegExp(r'(\.\d*?)0+$'), r'$1');
     return trimmed == '-0' ? '0' : trimmed;
