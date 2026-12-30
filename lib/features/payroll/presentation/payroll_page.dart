@@ -129,6 +129,7 @@ class _PayrollPageState extends State<PayrollPage> {
             'حقوق پایه و مزایای ثابت',
             'مبنای محاسبه مزد، بیمه و مزایای قانونی',
             [
+              const Text('هر قلم را فقط یک بار وارد کن: مزایای غیرمشمول بیمه را در فیلد «سایر مزایا» و مزایای مشمول بیمه را در فیلد بعدی وارد کن. اگر بخشی از همین مبالغ معاف از مالیات است، مبلغ آن بخش را جداگانه در فیلد معافیت بنویس.'),
               _field(_days, 'روزهای کارکرد ماه', '۳۰', money: false, suffix: 'روز'),
               _field(_basic, 'حقوق پایه ماهانه', '۱۶٬۶۲۵٬۵۵۰'),
               _field(_seniority, 'پایه سنوات ماهانه', '۰'),
@@ -149,9 +150,9 @@ class _PayrollPageState extends State<PayrollPage> {
                 onChanged: (value) => setState(() { _childAllowanceEligible = value ?? false; _result = null; }),
               ),
               _field(_childrenCount, 'تعداد فرزندان واجد شرایط', '۰', money: false, suffix: 'فرزند'),
-              _field(_otherBenefits, 'سایر مزایای نقدی مشمول مالیات', '۰'),
-              _field(_additionalInsurable, 'سایر اقلام مشمول بیمه (غیر از موارد بالا)', '۰'),
-              _field(_taxExempt, 'بخش معاف از مالیات از اقلام فوق', 'مبلغی از مزایای واردشده، نه مبلغ اضافه',),
+              _field(_otherBenefits, 'سایر مزایا (غیرمشمول بیمه)', '۰'),
+              _field(_additionalInsurable, 'سایر مزایای مشمول بیمه', '۰'),
+              _field(_taxExempt, 'بخش معاف از مالیات از اقلام فوق', 'مبلغی از مزایای واردشده، نه مبلغ اضافه'),
             ],
           ),
           _section(
@@ -295,6 +296,7 @@ class _PayrollPageState extends State<PayrollPage> {
               )),
           const Divider(height: 26),
           _line('حقوق پایه', result.basicWage),
+          _line('حداقل مزد پایه متناسب با روزهای ماه', result.minimumWage),
           _line('پایه سنوات', result.seniorityAllowance),
           _line('کمک‌هزینه مسکن', result.housingAllowance),
           _line('بن و اقلام مصرفی', result.foodAllowance),
