@@ -145,6 +145,7 @@ class PayrollResult {
     required this.marriageAllowance,
     required this.childAllowance,
     required this.otherBenefits,
+    required this.taxExemptBenefits,
     required this.insurablePay,
     required this.taxableGross,
     required this.taxablePay,
@@ -175,6 +176,7 @@ class PayrollResult {
   final int marriageAllowance;
   final int childAllowance;
   final int otherBenefits;
+  final int taxExemptBenefits;
   final int insurablePay;
   final int taxableGross;
   final int taxablePay;
@@ -256,6 +258,7 @@ abstract final class PayrollCalculator {
         input.childAllowance +
         input.otherBenefits +
         input.additionalInsurablePay +
+        input.taxExemptBenefits +
         overtimePay +
         nightPremium +
         fridayPremium +
@@ -304,6 +307,7 @@ abstract final class PayrollCalculator {
       marriageAllowance: input.marriageAllowance,
       childAllowance: input.childAllowance,
       otherBenefits: input.otherBenefits + input.additionalInsurablePay,
+      taxExemptBenefits: input.taxExemptBenefits,
       insurablePay: insurablePay,
       taxableGross: taxableGross,
       taxablePay: taxablePay,
