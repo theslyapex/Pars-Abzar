@@ -75,6 +75,10 @@ abstract final class CompoundInterestCalculator {
 
     final initial = initialPrincipal.round();
     final contribution = monthlyContribution.round();
+    final totalContributed = initial + contribution * months;
+    if (totalContributed > 9e15) {
+      throw ArgumentError('مجموع واریزی‌ها از محدوده قابل محاسبه خارج شده است.');
+    }
     final monthlyRate = annualRatePercent / 1200;
     final effectiveAnnualRate =
         (monthlyRate == 0 ? 0.0 : _pow(1 + monthlyRate, 12) - 1) * 100;
@@ -88,7 +92,11 @@ abstract final class CompoundInterestCalculator {
         balance += contribution;
       }
 
-      final interest = (balance * monthlyRate).round();
+      final rawInterest = balance * monthlyRate;
+      if (!rawInterest.isFinite || rawInterest < 0 || rawInterest > 9e15) {
+        throw ArgumentError('سود دوره از محدوده قابل محاسبه خارج شده است.');
+      }
+      final interest = rawInterest.round();
       if (interest < 0 || interest > 9e15 || balance + interest > 9e15) {
         throw ArgumentError('مبلغ نهایی از محدوده قابل محاسبه خارج شده است.');
       }
@@ -97,6 +105,9 @@ abstract final class CompoundInterestCalculator {
 
       if (timing == ContributionTiming.endOfMonth) {
         balance += contribution;
+      }
+      if (balance > 9e15) {
+        throw ArgumentError('مبلغ نهایی از محدوده قابل محاسبه خارج شده است.');
       }
 
       if (!balance.isFinite || balance > 9e15 || totalInterest > 9e15) {
@@ -111,11 +122,6 @@ abstract final class CompoundInterestCalculator {
           totalInterest: totalInterest,
         ));
       }
-    }
-
-    final totalContributed = initial + contribution * months;
-    if (totalContributed > 9e15) {
-      throw ArgumentError('مجموع واریزی‌ها از محدوده قابل محاسبه خارج شده است.');
     }
 
     return CompoundInterestResult(
