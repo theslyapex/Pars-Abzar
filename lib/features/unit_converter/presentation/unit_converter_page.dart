@@ -81,7 +81,7 @@ class _UnitConverterPageState extends State<UnitConverterPage> {
           DropdownButtonFormField<String>(
             value: _fromUnitId,
             decoration: const InputDecoration(labelText: 'تبدیل از', border: OutlineInputBorder()),
-            items: category.units.map((item) => DropdownMenuItem(value: item.id, child: Text('\${item.name} (\${item.symbol})'))).toList(),
+            items: category.units.map((item) => DropdownMenuItem(value: item.id, child: Text('${item.name} (${item.symbol})'))).toList(),
             onChanged: (value) { if (value != null) setState(() => _fromUnitId = value); },
           ),
           Align(
@@ -91,7 +91,7 @@ class _UnitConverterPageState extends State<UnitConverterPage> {
           DropdownButtonFormField<String>(
             value: _toUnitId,
             decoration: const InputDecoration(labelText: 'تبدیل به', border: OutlineInputBorder()),
-            items: category.units.map((item) => DropdownMenuItem(value: item.id, child: Text('\${item.name} (\${item.symbol})'))).toList(),
+            items: category.units.map((item) => DropdownMenuItem(value: item.id, child: Text('${item.name} (${item.symbol})'))).toList(),
             onChanged: (value) { if (value != null) setState(() => _toUnitId = value); },
           ),
           const SizedBox(height: 22),
@@ -108,7 +108,7 @@ class _UnitConverterPageState extends State<UnitConverterPage> {
                     style: Theme.of(context).textTheme.headlineMedium?.copyWith(color: Theme.of(context).colorScheme.primary, fontWeight: FontWeight.bold),
                   ),
                   const SizedBox(height: 6),
-                  Text('\${from.symbol}  ←  \${to.symbol}', style: Theme.of(context).textTheme.bodySmall),
+                  Text('${from.symbol}  →  ${to.symbol}', style: Theme.of(context).textTheme.bodySmall),
                 ],
               ),
             ),
