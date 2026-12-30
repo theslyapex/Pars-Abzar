@@ -1,6 +1,7 @@
 import 'package:go_router/go_router.dart';
 import '../../features/about/presentation/about_page.dart';
 import '../../features/calculator/presentation/age_page.dart';
+import '../../features/currency/presentation/currency_converter_page.dart';
 import '../../features/calculator/presentation/compound_interest_page.dart';
 import '../../features/calculator/presentation/bmi_page.dart';
 import '../../features/calculator/presentation/percentage_page.dart';
@@ -15,6 +16,10 @@ final appRouter = GoRouter(
   routes: [
     GoRoute(path: '/splash', builder: (context, state) => const SplashPage()),
     GoRoute(path: '/', builder: (context, state) => const HomePage()),
+    GoRoute(
+      path: '/tools/currency',
+      builder: (context, state) => const CurrencyConverterPage(),
+    ),
     GoRoute(
       path: '/tools/percentage',
       builder: (context, state) => const PercentagePage(),
