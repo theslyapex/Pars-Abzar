@@ -112,6 +112,7 @@ class PayrollInput {
     this.serviceDaysForBonus = 365,
     this.totalServiceDays = 365,
     this.unusedLeaveDays = 0,
+    this.endBenefitWageBasis,
   });
 
   final PayrollRules rules;
@@ -133,6 +134,7 @@ class PayrollInput {
   final int serviceDaysForBonus;
   final int totalServiceDays;
   final int unusedLeaveDays;
+  final int? endBenefitWageBasis;
 }
 
 class PayrollResult {
@@ -291,11 +293,15 @@ abstract final class PayrollCalculator {
       throw ArgumentError('مجموع کسورات از حقوق ناخالص بیشتر است.');
     }
 
-    final dailyWage = wageBasis / 30;
+    final benefitWageBasis = input.endBenefitWageBasis ?? wageBasis;
+    if (benefitWageBasis < 0 || benefitWageBasis > 1000000000000) {
+      throw ArgumentError('مزد مبنای مزایای پایان کار معتبر نیست.');
+    }
+    final dailyWage = benefitWageBasis / 30;
     final annualBonusCap = input.rules.dailyMinimumWage * 90;
     final fullYearBonus = (dailyWage * 60).round().clamp(0, annualBonusCap).toInt();
     final annualBonus = (fullYearBonus * input.serviceDaysForBonus / 365).round();
-    final severance = (wageBasis * input.totalServiceDays / 365).round();
+    final severance = (benefitWageBasis * input.totalServiceDays / 365).round();
     final unusedLeavePay = (dailyWage * input.unusedLeaveDays).round();
 
     return PayrollResult(
