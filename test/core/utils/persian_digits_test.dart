@@ -1,3 +1,4 @@
+import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:pars_abzar/core/utils/persian_digits.dart';
 
@@ -16,6 +17,22 @@ void main() {
 
     test('supports mixed Persian and ASCII digits', () {
       expect(PersianDigits.convert('نسخه 1.2.3'), 'نسخه ۱.۲.۳');
+    });
+
+    test('input formatter converts digits and preserves selection', () {
+      const oldValue = TextEditingValue.empty;
+      const newValue = TextEditingValue(
+        text: '123',
+        selection: TextSelection.collapsed(offset: 3),
+      );
+
+      final result = PersianDigits.inputFormatter.formatEditUpdate(
+        oldValue,
+        newValue,
+      );
+
+      expect(result.text, '۱۲۳');
+      expect(result.selection, const TextSelection.collapsed(offset: 3));
     });
   });
 }
