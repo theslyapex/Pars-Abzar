@@ -88,7 +88,7 @@ abstract final class UnitConverter {
     final normalized = input.trim().replaceAllMapped(RegExp('[۰-۹٠-٩]'), (match) {
       final character = match.group(0)!;
       final index = persian.indexOf(character);
-      return index >= 0 ? '$index' : '\${arabicIndic.indexOf(character)}';
+      return index >= 0 ? '$index' : '${arabicIndic.indexOf(character)}';
     }).replaceAll('٫', '.').replaceAll(',', '.');
     if (normalized.isEmpty) return null;
     final value = double.tryParse(normalized);
