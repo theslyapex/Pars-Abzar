@@ -16,8 +16,9 @@ class _PayrollPageState extends State<PayrollPage> {
   final _seniority = TextEditingController(text: '۰');
   final _housing = TextEditingController(text: '۳٬۰۰۰٬۰۰۰');
   final _food = TextEditingController(text: '۲٬۲۰۰٬۰۰۰');
-  final _marriage = TextEditingController(text: '۰');
-  final _child = TextEditingController(text: '۰');
+  bool _isMarried = false;
+  bool _childAllowanceEligible = false;
+  final _childrenCount = TextEditingController(text: '۰');
   final _otherBenefits = TextEditingController(text: '۰');
   final _additionalInsurable = TextEditingController(text: '۰');
   final _taxExempt = TextEditingController(text: '۰');
@@ -41,7 +42,7 @@ class _PayrollPageState extends State<PayrollPage> {
   void initState() {
     super.initState();
     _controllers.addAll([
-      _days, _basic, _seniority, _housing, _food, _marriage, _child,
+      _days, _basic, _seniority, _housing, _food, _childrenCount,
       _otherBenefits, _additionalInsurable, _taxExempt, _overtimeHours,
       _nightHours, _fridayHours, _deductions, _bonusDays, _serviceDays, _leaveDays, _benefitBasis,
     ]);
@@ -57,8 +58,10 @@ class _PayrollPageState extends State<PayrollPage> {
         seniorityAllowance: PayrollCalculator.parseAmount(_seniority.text),
         housingAllowance: PayrollCalculator.parseAmount(_housing.text),
         foodAllowance: PayrollCalculator.parseAmount(_food.text),
-        marriageAllowance: PayrollCalculator.parseAmount(_marriage.text),
-        childAllowance: PayrollCalculator.parseAmount(_child.text),
+        marriageAllowance: _isMarried ? rules.monthlyMarriageAllowance : 0,
+        childAllowance: _childAllowanceEligible
+            ? PayrollCalculator.parseAmount(_childrenCount.text) * rules.childAllowancePerChild
+            : 0,
         otherBenefits: PayrollCalculator.parseAmount(_otherBenefits.text),
         additionalInsurablePay: PayrollCalculator.parseAmount(_additionalInsurable.text),
         taxExemptBenefits: PayrollCalculator.parseAmount(_taxExempt.text),
@@ -131,8 +134,21 @@ class _PayrollPageState extends State<PayrollPage> {
               _field(_seniority, 'پایه سنوات ماهانه', '۰'),
               _field(_housing, 'کمک‌هزینه مسکن', '۳٬۰۰۰٬۰۰۰'),
               _field(_food, 'بن و کمک‌هزینه اقلام مصرفی', '۲٬۲۰۰٬۰۰۰'),
-              _field(_marriage, 'حق تأهل', '۰'),
-              _field(_child, 'حق اولاد مجموع', '۰'),
+              CheckboxListTile(
+                contentPadding: EdgeInsets.zero,
+                value: _isMarried,
+                title: const Text('کارگر متأهل است'),
+                subtitle: Text('حق تأهل ماهانه: ${PayrollCalculator.formatAmount(rules.monthlyMarriageAllowance)} تومان'),
+                onChanged: (value) => setState(() { _isMarried = value ?? false; _result = null; }),
+              ),
+              CheckboxListTile(
+                contentPadding: EdgeInsets.zero,
+                value: _childAllowanceEligible,
+                title: const Text('شرایط قانونی دریافت حق اولاد احراز شده است'),
+                subtitle: const Text('از جمله ۷۲۰ روز سابقه پرداخت بیمه و شرایط سنی یا تحصیلی فرزند'),
+                onChanged: (value) => setState(() { _childAllowanceEligible = value ?? false; _result = null; }),
+              ),
+              _field(_childrenCount, 'تعداد فرزندان واجد شرایط', '۰', money: false),
               _field(_otherBenefits, 'سایر مزایای نقدی مشمول مالیات', '۰'),
               _field(_additionalInsurable, 'سایر اقلام مشمول بیمه (غیر از موارد بالا)', '۰'),
               _field(_taxExempt, 'مزایای معاف از مالیات', '۰'),
@@ -190,7 +206,7 @@ class _PayrollPageState extends State<PayrollPage> {
           ],
           const SizedBox(height: 16),
           Text(
-            'مبنای پیش‌فرض مزایا برای سال ۱۴۰۵ است و قابل ویرایش است. مبلغ مسکن پیش‌فرض بر اساس تصویب‌نامه ۹۲۳۴ مورخ ۱۴۰۵/۰۲/۱۵ و مبلغ ماهانه ۳ میلیون تومان تنظیم شده است. عیدی، سنوات و مانده مرخصی برآورد جداگانه‌اند و در خالص ماهانه وارد نشده‌اند. برای اختلاف‌های کارگاهی، طرح طبقه‌بندی، مشاغل خاص و وضعیت‌های استخدامی ویژه، مبنای قانونی اختصاصی باید بررسی شود.',
+            'مبنای پیش‌فرض مزایا برای سال ۱۴۰۵ است. حق تأهل و حق اولاد بر اساس گزینه‌های وضعیت تأهل و احراز شرایط قانونی محاسبه می‌شوند؛ سایر اقلام قابل ویرایش‌اند. مبلغ مسکن پیش‌فرض بر اساس تصویب‌نامه ۹۲۳۴ مورخ ۱۴۰۵/۰۲/۱۵ و مبلغ ماهانه ۳ میلیون تومان تنظیم شده است. عیدی، سنوات و مانده مرخصی برآورد جداگانه‌اند و در خالص ماهانه وارد نشده‌اند. برای اختلاف‌های کارگاهی، طرح طبقه‌بندی، مشاغل خاص و وضعیت‌های استخدامی ویژه، مبنای قانونی اختصاصی باید بررسی شود.',
             style: Theme.of(context).textTheme.bodySmall,
           ),
         ],
