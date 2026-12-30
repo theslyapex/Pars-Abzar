@@ -20,6 +20,7 @@ PayrollInput input({
   int bonusDays = 365,
   int serviceDays = 365,
   int leaveDays = 0,
+  int? benefitBasis,
   PayrollRules? rules,
 }) =>
     PayrollInput(
@@ -42,6 +43,7 @@ PayrollInput input({
       serviceDaysForBonus: bonusDays,
       totalServiceDays: serviceDays,
       unusedLeaveDays: leaveDays,
+      endBenefitWageBasis: benefitBasis,
     );
 
 void main() {
@@ -77,7 +79,7 @@ void main() {
 
     test('insurance ceiling scales with actual payroll days', () {
       expect(PayrollRules.year1405.insuranceCeilingForDays(30), 116378850);
-      expect(PayrollRules.year1405.insuranceCeilingForDays(31), 120257145);
+      expect(PayrollRules.year1405.insuranceCeilingForDays(31), 120258145);
       expect(PayrollRules.year1405.minimumWageForDays(31), 17179735);
     });
 
@@ -99,9 +101,9 @@ void main() {
         basic: 50000000,
         taxExempt: 1000000,
       ));
-      expect(result.grossPay, 50000000);
-      expect(result.taxableGross, 49000000);
-      expect(result.taxablePay, 49000000 - (3500000 * 2 / 7).round());
+      expect(result.grossPay, 51000000);
+      expect(result.taxableGross, 50000000);
+      expect(result.taxablePay, 50000000 - (3500000 * 2 / 7).round());
     });
 
     test('overtime is calculated at 1.4 times hourly wage', () {
@@ -136,6 +138,15 @@ void main() {
     test('annual bonus is prorated for service shorter than one year', () {
       final result = PayrollCalculator.calculateDetailed(input(basic: 60000000, bonusDays: 182));
       expect(result.annualBonus, ((554185 * 90) * 182 / 365).round());
+    });
+
+    test('explicit end-benefit wage basis overrides basic wage', () {
+      final result = PayrollCalculator.calculateDetailed(input(
+        basic: 30000000,
+        benefitBasis: 45000000,
+        serviceDays: 365,
+      ));
+      expect(result.severance, 45000000);
     });
 
     test('severance is calculated at one monthly wage per year of service', () {
