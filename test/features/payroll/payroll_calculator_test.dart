@@ -48,6 +48,19 @@ void main() {
       expect(PayrollCalculator.parseAmount('۱۲٬۳۴۵٬۶۷۸'), 12345678);
       expect(PayrollCalculator.parseAmount('١٢,٣٤٥'), 12345);
       expect(PayrollCalculator.parseAmount(''), 0);
+      expect(() => PayrollCalculator.parseAmount('-۱۲۳'), throwsArgumentError);
+    });
+
+    test('subtracts additional deductions from net pay', () {
+      final result = PayrollCalculator.calculate(
+        grossPay: 50000000,
+        insurablePay: 40000000,
+        taxablePay: 40000000,
+        otherDeductions: 1000000,
+        rules: PayrollRules.year1405,
+      );
+      expect(result.netPay, 46200000);
+      expect(result.otherDeductions, 1000000);
     });
 
     test('rejects invalid and inconsistent amounts', () {
