@@ -90,6 +90,10 @@ class CurrencyRateService {
   Future<CurrencyRates> getRates({bool forceRefresh = false}) async {
     final cached = await loadCached();
     if (!forceRefresh && cached != null && !cached.isStale) return cached;
+    if (forceRefresh && cached != null &&
+        DateTime.now().difference(cached.lastUpdated) < const Duration(hours: 1)) {
+      return cached;
+    }
     try {
       return await fetchLatest();
     } on Object {
