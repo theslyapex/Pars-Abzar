@@ -12,6 +12,7 @@ class HomePage extends ConsumerWidget {
     ('درصدگیری', Icons.percent_rounded, '/tools/percentage'),
     ('تبدیل واحد', Icons.swap_horiz_rounded, '/tools/converter'),
     ('محاسبه سن', Icons.cake_outlined, '/tools/age'),
+    ('محاسبه وام', Icons.account_balance_wallet_outlined, '/tools/loan'),
     ('چراغ‌قوه', Icons.flashlight_on_rounded, null),
     ('قطب‌نما', Icons.explore_outlined, null),
     ('اسکنر سند', Icons.document_scanner_outlined, null),
