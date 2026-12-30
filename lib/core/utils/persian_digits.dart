@@ -14,23 +14,11 @@ abstract final class PersianDigits {
     );
   }
 
+  /// Converts digits as the user types while preserving the editing ranges.
+  /// Persian and ASCII digits occupy one UTF-16 code unit each.
   static TextInputFormatter get inputFormatter {
     return TextInputFormatter.withFunction((oldValue, newValue) {
-      final converted = convert(newValue.text);
-      return newValue.copyWith(
-        text: converted,
-        selection: newValue.selection.copyWith(
-          baseOffset: _convertedOffset(newValue.text, newValue.selection.baseOffset),
-          extentOffset: _convertedOffset(newValue.text, newValue.selection.extentOffset),
-        ),
-        composing: TextRange.empty,
-      );
+      return newValue.copyWith(text: convert(newValue.text));
     });
-  }
-
-  static int _convertedOffset(String source, int offset) {
-    if (offset < 0) return offset;
-    final safeOffset = offset > source.length ? source.length : offset;
-    return source.substring(0, safeOffset).replaceAll(RegExp(r'[0-9]'), '0').length;
   }
 }
