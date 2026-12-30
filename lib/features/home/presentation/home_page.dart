@@ -9,12 +9,12 @@ class HomePage extends ConsumerWidget {
   const HomePage({super.key});
 
   static const _tools = [
-    ('تبدیل واحد', Icons.swap_horiz_rounded),
-    ('درصدگیری', Icons.percent_rounded),
-    ('محاسبه سن', Icons.cake_outlined),
-    ('چراغ‌قوه', Icons.flashlight_on_rounded),
-    ('قطب‌نما', Icons.explore_outlined),
-    ('اسکنر سند', Icons.document_scanner_outlined),
+    ('درصدگیری', Icons.percent_rounded, '/tools/percentage'),
+    ('تبدیل واحد', Icons.swap_horiz_rounded, null),
+    ('محاسبه سن', Icons.cake_outlined, null),
+    ('چراغ‌قوه', Icons.flashlight_on_rounded, null),
+    ('قطب‌نما', Icons.explore_outlined, null),
+    ('اسکنر سند', Icons.document_scanner_outlined, null),
   ];
 
   Future<bool> _confirmExit(BuildContext context) async {
@@ -129,18 +129,22 @@ class HomePage extends ConsumerWidget {
                   itemBuilder: (context, index) {
                     final item = _tools[index];
                     return Card(
-                      child: Padding(
-                        padding: const EdgeInsets.all(14),
-                        child: Column(
-                          crossAxisAlignment: CrossAxisAlignment.start,
-                          mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                          children: [
-                            Icon(item.$2, color: colors.primary, size: 27),
-                            Text(
-                              item.$1,
-                              style: const TextStyle(fontWeight: FontWeight.w600),
-                            ),
-                          ],
+                      clipBehavior: Clip.antiAlias,
+                      child: InkWell(
+                        onTap: item.$3 == null ? null : () => context.push(item.$3!),
+                        child: Padding(
+                          padding: const EdgeInsets.all(14),
+                          child: Column(
+                            crossAxisAlignment: CrossAxisAlignment.start,
+                            mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                            children: [
+                              Icon(item.$2, color: colors.primary, size: 27),
+                              Text(
+                                item.$1,
+                                style: const TextStyle(fontWeight: FontWeight.w600),
+                              ),
+                            ],
+                          ),
                         ),
                       ),
                     );
@@ -148,7 +152,7 @@ class HomePage extends ConsumerWidget {
                 ),
                 const SizedBox(height: 20),
                 const Text(
-                  'نسخه آغازین در حال توسعه است.',
+                  'ابزارهای غیرفعال تا زمان پیاده‌سازی کامل در دسترس نیستند.',
                   textAlign: TextAlign.center,
                   style: TextStyle(color: Colors.grey),
                 ),
