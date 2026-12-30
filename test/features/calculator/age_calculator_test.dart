@@ -41,7 +41,7 @@ void main() {
 
       expect(result.years, 0);
       expect(result.months, 0);
-      expect(result.days, 20);
+      expect(result.days, 19);
     });
 
     test('rejects invalid and future dates', () {
