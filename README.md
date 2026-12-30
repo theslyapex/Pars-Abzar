@@ -340,7 +340,8 @@ docs/
 - [x] ایجاد تم اولیه روشن و تاریک
 - [x] ایجاد صفحه خانه اولیه و نمایش نمونه ابزارهای پرکاربرد
 - [x] افزودن مجوزهای INTERNET و ACCESS_NETWORK_STATE به AndroidManifest.xml
-- [ ] تکمیل ساختار بومی Android و فایل‌های Gradle با Flutter SDK
+- [x] ایجاد پیکربندی‌های Gradle، کلاس MainActivity و منابع اولیه Android
+- [ ] تولید فایل‌های اجرایی Gradle Wrapper شامل `gradlew`، `gradlew.bat` و `gradle-wrapper.jar` با Flutter SDK
 - [ ] تنظیم شناسه بسته نهایی و نام برنامه در تمام پیکربندی‌ها
 - [ ] تکمیل راه‌اندازی Riverpod و مدیریت وضعیت واقعی
 - [ ] افزودن فونت Estedad و تنظیم سراسری RTL و اعداد فارسی
@@ -437,14 +438,14 @@ docs/
 
 ### وضعیت فعلی پروژه
 - **مرحله جاری:** A - پایه پروژه و طراحی
-- **وضعیت کلی:** اسکلت اولیه سورس Flutter در مخزن ایجاد شده است؛ هنوز پروژه با Flutter SDK ساخته یا کامپایل نشده است.
-- **آخرین کار انجام‌شده:** افزودن manifest، نقطه ورود، پوسته برنامه، مسیریابی اولیه، تم روشن/تاریک، صفحه خانه اولیه و مجوزهای شبکه Android.
-- **فایل‌های ایجادشده:** `pubspec.yaml`، `lib/main.dart`، `lib/app/app.dart`، `lib/app/router/app_router.dart`، `lib/app/theme/app_theme.dart`، `lib/features/home/presentation/home_page.dart`، `android/app/src/main/AndroidManifest.xml`.
-- **آخرین commit کد:** `9c883ec0b8c548284afc8cdf5b53c65b576c0da8`
-- **تست‌ها:** اجرا نشده‌اند؛ Flutter و Dart CLI در محیط اجرای فعلی در دسترس نبودند.
-- **محدودیت فعلی:** فایل‌های کامل پروژه بومی Android و Gradle هنوز تولید نشده‌اند؛ بنابراین این مخزن هنوز به‌عنوان اپ قابل build تأیید نشده است.
-- **کار بعدی:** تکمیل scaffold استاندارد Android/Gradle با Flutter SDK، سپس اجرای `flutter pub get`، `flutter analyze` و build آزمایشی.
-- **مانع فعلی:** نبود Flutter SDK در محیط اجرای فعلی؛ برای build و تست باید از محیط دارای Flutter استفاده شود.
+- **وضعیت کلی:** اسکلت Flutter و بخش عمده پیکربندی متنی Android/Gradle در مخزن وجود دارد؛ پروژه هنوز build نشده و قابل‌ساخت بودن آن تأیید نشده است.
+- **آخرین کار انجام‌شده:** ایجاد `settings.gradle`، پیکربندی Gradle ریشه و ماژول app، تنظیم Gradle 8.4، افزونه Android Gradle Plugin 8.3.2 و Kotlin 1.9.22، کلاس `MainActivity`، تم‌های اولیه Android، پس‌زمینه Splash و آیکون برداری اولیه. مجوزهای INTERNET و ACCESS_NETWORK_STATE حفظ شده‌اند.
+- **فایل‌های ایجادشده در این جلسه:** `android/settings.gradle`، `android/build.gradle`، `android/app/build.gradle`، `android/gradle/wrapper/gradle-wrapper.properties`، `android/app/src/main/kotlin/com/alishams/parsabzar/MainActivity.kt`، `android/app/src/main/res/values/styles.xml`، `android/app/src/main/res/drawable/launch_background.xml` و `android/app/src/main/res/drawable/ic_launcher.xml`.
+- **فایل اصلاح‌شده:** `android/app/src/main/AndroidManifest.xml` برای استفاده از آیکون برداری پروژه.
+- **تست‌ها:** `flutter`، `dart` و Gradle CLI در محیط فعلی نصب نیستند؛ `flutter pub get`، `flutter analyze` و build اجرا نشده‌اند.
+- **محدودیت فعلی:** فایل‌های اجرایی `gradlew` و `gradlew.bat` و فایل باینری `gradle-wrapper.jar` هنوز در مخزن نیستند. فایل‌های متنی پیکربندی Gradle به‌تنهایی برای اجرای wrapper کافی نیستند.
+- **کار بعدی:** در محیط دارای Flutter SDK، تولید/تکمیل Gradle Wrapper و بررسی سازگاری نسخه‌های Android Gradle Plugin، Gradle و Kotlin؛ سپس اجرای `flutter pub get`، `flutter analyze` و build آزمایشی.
+- **مانع فعلی:** نبود Flutter/Dart/Gradle CLI در محیط اجرای فعلی، بنابراین هیچ نتیجه build یا تحلیل ایستا قابل ادعا نیست.
 
 ### گزارش هر جلسه
 در هر جلسه این موارد ثبت شوند:
@@ -478,6 +479,7 @@ docs/
 | ۲۰۲۶-۱۲-۳۰ | ایجاد اسکلت اولیه Flutter شامل pubspec، main، app، router، theme و home |
 | ۲۰۲۶-۱۲-۳۰ | افزودن مجوزهای اینترنت و بررسی وضعیت شبکه در AndroidManifest |
 | ۲۰۲۶-۱۲-۳۰ | ثبت محدودیت عدم دسترسی به Flutter SDK و انجام‌نشدن build/analyze |
+| ۲۰۲۶-۱۲-۳۰ | افزودن پیکربندی Gradle و ساختار بومی اولیه Android، MainActivity، تم و منابع اولیه Splash و آیکون؛ ثبت باقی‌ماندن Gradle Wrapper اجرایی و نیاز به تست در محیط Flutter |
 
 ---
 
