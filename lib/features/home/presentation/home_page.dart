@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:go_router/go_router.dart';
 
 class HomePage extends StatelessWidget {
   const HomePage({super.key});
@@ -29,7 +30,7 @@ class HomePage extends StatelessWidget {
           actions: [
             IconButton(
               tooltip: 'تنظیمات',
-              onPressed: () {},
+              onPressed: () => context.push('/settings'),
               icon: const Icon(Icons.settings_outlined),
             ),
           ],
