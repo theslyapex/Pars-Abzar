@@ -266,7 +266,6 @@ abstract final class PayrollCalculator {
         input.childAllowance +
         input.otherBenefits +
         input.additionalInsurablePay +
-        input.taxExemptBenefits +
         overtimePay +
         nightPremium +
         fridayPremium +
