@@ -13,7 +13,7 @@ void main() {
     test('1406 proposal has a distinct exemption and marginal brackets', () {
       expect(PayrollCalculator.calculateProgressiveTax(70000000, PayrollRules.year1406Draft), 0);
       expect(PayrollCalculator.calculateProgressiveTax(100000000, PayrollRules.year1406Draft), 3000000);
-      expect(PayrollCalculator.calculateProgressiveTax(200000000, PayrollRules.year1406Draft), 13000000);
+      expect(PayrollCalculator.calculateProgressiveTax(200000000, PayrollRules.year1406Draft), 16000000);
       expect(PayrollRules.year1406Draft.isFinal, isFalse);
     });
 
