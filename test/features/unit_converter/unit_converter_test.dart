@@ -26,6 +26,7 @@ void main() {
     });
     test('rejects invalid Kelvin and non-finite values', () {
       expect(() => UnitConverter.convert(value: -1, categoryId: 'temperature', fromUnitId: 'k', toUnitId: 'c'), throwsArgumentError);
+      expect(() => UnitConverter.convert(value: -274, categoryId: 'temperature', fromUnitId: 'c', toUnitId: 'k'), throwsArgumentError);
       expect(() => UnitConverter.convert(value: double.infinity, categoryId: 'length', fromUnitId: 'm', toUnitId: 'km'), throwsArgumentError);
     });
   });
