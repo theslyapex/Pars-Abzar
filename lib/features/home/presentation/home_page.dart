@@ -15,6 +15,7 @@ class HomePage extends ConsumerWidget {
     ('محاسبه وام', Icons.account_balance_wallet_outlined, '/tools/loan'),
     ('شاخص توده بدنی', Icons.monitor_weight_outlined, '/tools/bmi'),
     ('سود مرکب و سرمایه‌گذاری', Icons.trending_up_rounded, '/tools/compound-interest'),
+    ('تبدیل ارز', Icons.currency_exchange_rounded, '/tools/currency'),
     ('چراغ‌قوه', Icons.flashlight_on_rounded, null),
     ('قطب‌نما', Icons.explore_outlined, null),
     ('اسکنر سند', Icons.document_scanner_outlined, null),
