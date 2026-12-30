@@ -1,5 +1,4 @@
 import 'package:flutter/material.dart';
-import 'package:flutter/services.dart';
 import 'package:intl/intl.dart';
 import 'package:url_launcher/url_launcher.dart';
 import '../../../core/utils/persian_digits.dart';
@@ -156,7 +155,7 @@ class _CurrencyConverterPageState extends State<CurrencyConverterPage> {
               onChanged: (_) => _calculate(),
             ),
             const SizedBox(height: 6),
-            Text('مثلاً اگر هر ۱ دلار برابر ۶۰٬۰۰۰ تومان است، عدد ۶۰۰۰۰ را وارد کن.',
+            Text('مثلاً اگر هر ۱ دلار برابر ۶۰۰٬۰۰۰ ریال است، عدد ۶۰۰۰۰۰ را وارد کن.',
               style: Theme.of(context).textTheme.bodySmall),
           ],
           const SizedBox(height: 18),
