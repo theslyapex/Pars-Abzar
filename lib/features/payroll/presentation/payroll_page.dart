@@ -14,7 +14,7 @@ class _PayrollPageState extends State<PayrollPage> {
   final _days = TextEditingController(text: '۳۰');
   final _basic = TextEditingController(text: '۱۶٬۶۲۵٬۵۵۰');
   final _seniority = TextEditingController(text: '۰');
-  final _housing = TextEditingController(text: '۹۰۰٬۰۰۰');
+  final _housing = TextEditingController(text: '۳٬۰۰۰٬۰۰۰');
   final _food = TextEditingController(text: '۲٬۲۰۰٬۰۰۰');
   final _marriage = TextEditingController(text: '۰');
   final _child = TextEditingController(text: '۰');
@@ -129,12 +129,12 @@ class _PayrollPageState extends State<PayrollPage> {
               _field(_days, 'روزهای کارکرد ماه', '۳۰', money: false),
               _field(_basic, 'حقوق پایه ماهانه', '۱۶٬۶۲۵٬۵۵۰'),
               _field(_seniority, 'پایه سنوات ماهانه', '۰'),
-              _field(_housing, 'کمک‌هزینه مسکن', '۹۰۰٬۰۰۰'),
+              _field(_housing, 'کمک‌هزینه مسکن', '۳٬۰۰۰٬۰۰۰'),
               _field(_food, 'بن و کمک‌هزینه اقلام مصرفی', '۲٬۲۰۰٬۰۰۰'),
               _field(_marriage, 'حق تأهل', '۰'),
               _field(_child, 'حق اولاد مجموع', '۰'),
               _field(_otherBenefits, 'سایر مزایای نقدی مشمول مالیات', '۰'),
-              _field(_additionalInsurable, 'سایر اقلام مشمول بیمه', '۰'),
+              _field(_additionalInsurable, 'سایر اقلام مشمول بیمه (غیر از موارد بالا)', '۰'),
               _field(_taxExempt, 'مزایای معاف از مالیات', '۰'),
             ],
           ),
@@ -190,7 +190,7 @@ class _PayrollPageState extends State<PayrollPage> {
           ],
           const SizedBox(height: 16),
           Text(
-            'مبنای پیش‌فرض مزایا برای سال ۱۴۰۵ است و قابل ویرایش است. مبلغ مسکن در این نسخه بر اساس بخشنامه بیمه ۱۴۰۵ تنظیم شده؛ در صورت ابلاغ مصوبه جدید، مقدار را اصلاح کن. عیدی، سنوات و مانده مرخصی برآورد جداگانه‌اند و در خالص ماهانه وارد نشده‌اند. برای اختلاف‌های کارگاهی، طرح طبقه‌بندی، مشاغل خاص و وضعیت‌های استخدامی ویژه، مبنای قانونی اختصاصی باید بررسی شود.',
+            'مبنای پیش‌فرض مزایا برای سال ۱۴۰۵ است و قابل ویرایش است. مبلغ مسکن پیش‌فرض بر اساس تصویب‌نامه ۹۲۳۴ مورخ ۱۴۰۵/۰۲/۱۵ و مبلغ ماهانه ۳ میلیون تومان تنظیم شده است. عیدی، سنوات و مانده مرخصی برآورد جداگانه‌اند و در خالص ماهانه وارد نشده‌اند. برای اختلاف‌های کارگاهی، طرح طبقه‌بندی، مشاغل خاص و وضعیت‌های استخدامی ویژه، مبنای قانونی اختصاصی باید بررسی شود.',
             style: Theme.of(context).textTheme.bodySmall,
           ),
         ],
@@ -291,7 +291,7 @@ class _PayrollPageState extends State<PayrollPage> {
           _line('فوق‌العاده نوبت‌کاری', result.shiftPremium),
           _line('جمع ناخالص', result.grossPay, bold: true),
           const Divider(),
-          _line('مبنای مشمول بیمه', result.insurablePay),
+          _line('مبنای مشمول بیمه با فوق‌العاده‌های کارکرد', result.insurablePay),
           _line('سقف بیمه متناسب با روزهای ماه', result.insuranceCeiling),
           _line('بیمه سهم کارمند ۷٪', result.employeeInsurance),
           _line('جمع درآمد مشمول مالیات پیش از کسور', result.taxableGross),
