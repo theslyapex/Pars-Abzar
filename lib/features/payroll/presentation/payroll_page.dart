@@ -156,7 +156,7 @@ class _PayrollPageState extends State<PayrollPage> {
           ),
           _section(
             'اضافه‌کاری و فوق‌العاده‌ها',
-            'بر اساس مزد ساعتی پایه و سنوات',
+            'بر اساس مزد ماهانه پایه و سنوات، تقسیم بر ۳۰ و ۷٫۳۳',
             [
               _field(_overtimeHours, 'ساعت اضافه‌کاری', '۰', money: false, decimal: true),
               _field(_nightHours, 'ساعت شب‌کاری غیرنوبتی', '۰', money: false, decimal: true),
@@ -317,7 +317,9 @@ class _PayrollPageState extends State<PayrollPage> {
           const Divider(),
           _line('حقوق خالص قابل پرداخت', result.netPay, bold: true),
           const Divider(),
-          _line('بیمه سهم کارفرما و بیکاری ۲۳٪', result.employerInsurance),
+          _line('بیمه سهم کارفرما ۲۰٪', result.employerSocialInsurance),
+          _line('بیمه بیکاری سهم کارفرما ۳٪', result.unemploymentInsurance),
+          _line('جمع سهم بیمه کارفرما ۲۳٪', result.employerInsurance),
           _line('هزینه ماهانه کارفرما', result.employerCost, bold: true),
           const Divider(),
           Text('برآورد مزایای سالانه و پایان خدمت', style: style.titleSmall?.copyWith(fontWeight: FontWeight.bold)),
