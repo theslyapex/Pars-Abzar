@@ -1,6 +1,7 @@
 import 'package:go_router/go_router.dart';
 import '../../features/about/presentation/about_page.dart';
 import '../../features/calculator/presentation/age_page.dart';
+import '../../features/calculator/presentation/compound_interest_page.dart';
 import '../../features/calculator/presentation/bmi_page.dart';
 import '../../features/calculator/presentation/percentage_page.dart';
 import '../../features/calculator/presentation/loan_page.dart';
@@ -17,6 +18,10 @@ final appRouter = GoRouter(
     GoRoute(
       path: '/tools/percentage',
       builder: (context, state) => const PercentagePage(),
+    ),
+    GoRoute(
+      path: '/tools/compound-interest',
+      builder: (context, state) => const CompoundInterestPage(),
     ),
     GoRoute(
       path: '/tools/bmi',
