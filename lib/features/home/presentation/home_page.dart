@@ -11,7 +11,7 @@ class HomePage extends ConsumerWidget {
   static const _tools = [
     ('درصدگیری', Icons.percent_rounded, '/tools/percentage'),
     ('تبدیل واحد', Icons.swap_horiz_rounded, null),
-    ('محاسبه سن', Icons.cake_outlined, null),
+    ('محاسبه سن', Icons.cake_outlined, '/tools/age'),
     ('چراغ‌قوه', Icons.flashlight_on_rounded, null),
     ('قطب‌نما', Icons.explore_outlined, null),
     ('اسکنر سند', Icons.document_scanner_outlined, null),
