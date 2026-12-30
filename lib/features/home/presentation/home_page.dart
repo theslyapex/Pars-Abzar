@@ -13,6 +13,7 @@ class HomePage extends ConsumerWidget {
     ('تبدیل واحد', Icons.swap_horiz_rounded, '/tools/converter'),
     ('محاسبه سن', Icons.cake_outlined, '/tools/age'),
     ('محاسبه وام', Icons.account_balance_wallet_outlined, '/tools/loan'),
+    ('شاخص توده بدنی', Icons.monitor_weight_outlined, '/tools/bmi'),
     ('چراغ‌قوه', Icons.flashlight_on_rounded, null),
     ('قطب‌نما', Icons.explore_outlined, null),
     ('اسکنر سند', Icons.document_scanner_outlined, null),
