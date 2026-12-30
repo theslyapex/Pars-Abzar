@@ -66,6 +66,9 @@ abstract final class LoanCalculator {
 
     final amount = principal.round();
     final fee = feeAmount.round();
+    if (amount < 1) {
+      throw ArgumentError('مبلغ وام پس از گرد کردن باید حداقل یک تومان باشد.');
+    }
     final monthlyRate = annualRatePercent / 1200;
     final factor = monthlyRate == 0
         ? 1.0
@@ -89,7 +92,7 @@ abstract final class LoanCalculator {
       final isLast = index == months;
       final principalPaid = isLast
           ? balance
-          : (regularPayment - interest).clamp(0, balance);
+          : (regularPayment - interest).clamp(0, balance).toInt();
       final payment = principalPaid + interest;
       balance -= principalPaid;
       totalInterest += interest;
