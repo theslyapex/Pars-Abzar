@@ -28,6 +28,7 @@ class _PayrollPageState extends State<PayrollPage> {
   final _bonusDays = TextEditingController(text: '۳۶۵');
   final _serviceDays = TextEditingController(text: '۳۶۵');
   final _leaveDays = TextEditingController(text: '۰');
+  final _benefitBasis = TextEditingController();
 
   PayrollTaxYear _year = PayrollTaxYear.year1405;
   PayrollShiftType _shiftType = PayrollShiftType.none;
@@ -42,7 +43,7 @@ class _PayrollPageState extends State<PayrollPage> {
     _controllers.addAll([
       _days, _basic, _seniority, _housing, _food, _marriage, _child,
       _otherBenefits, _additionalInsurable, _taxExempt, _overtimeHours,
-      _nightHours, _fridayHours, _deductions, _bonusDays, _serviceDays, _leaveDays,
+      _nightHours, _fridayHours, _deductions, _bonusDays, _serviceDays, _leaveDays, _benefitBasis,
     ]);
   }
 
@@ -69,6 +70,9 @@ class _PayrollPageState extends State<PayrollPage> {
         serviceDaysForBonus: PayrollCalculator.parseAmount(_bonusDays.text),
         totalServiceDays: PayrollCalculator.parseAmount(_serviceDays.text),
         unusedLeaveDays: PayrollCalculator.parseAmount(_leaveDays.text),
+        endBenefitWageBasis: _benefitBasis.text.trim().isEmpty
+            ? null
+            : PayrollCalculator.parseAmount(_benefitBasis.text),
       );
       final result = PayrollCalculator.calculateDetailed(input);
       setState(() {
@@ -165,6 +169,7 @@ class _PayrollPageState extends State<PayrollPage> {
               _field(_bonusDays, 'روزهای کارکرد برای عیدی امسال', '۳۶۵', money: false),
               _field(_serviceDays, 'کل روزهای سابقه برای سنوات', '۳۶۵', money: false),
               _field(_leaveDays, 'روزهای مرخصی استفاده‌نشده', '۰', money: false),
+              _field(_benefitBasis, 'مزد ماهانه مبنای عیدی، سنوات و مرخصی', 'خالی بماند تا از حقوق پایه و سنوات استفاده شود'),
             ],
           ),
           const SizedBox(height: 12),
@@ -279,6 +284,7 @@ class _PayrollPageState extends State<PayrollPage> {
           _line('حق تأهل', result.marriageAllowance),
           _line('حق اولاد', result.childAllowance),
           _line('سایر مزایا', result.otherBenefits),
+          _line('مزایای معاف از مالیات', result.taxExemptBenefits),
           _line('اضافه‌کاری با ضریب ۱٫۴', result.overtimePay),
           _line('فوق‌العاده شب‌کاری ۳۵٪', result.nightPremium),
           _line('فوق‌العاده جمعه‌کاری ۴۰٪', result.fridayPremium),
