@@ -19,6 +19,10 @@ void main() {
       expect(PersianDigits.convert('نسخه 1.2.3'), 'نسخه ۱.۲.۳');
     });
 
+    test('normalizes Persian and Arabic-Indic digits to ASCII', () {
+      expect(PersianDigits.toLatin('۱۴۰۵ و ١٢٣'), '1405 و 123');
+    });
+
     test('input formatter converts digits and preserves selection', () {
       const oldValue = TextEditingValue.empty;
       const newValue = TextEditingValue(
