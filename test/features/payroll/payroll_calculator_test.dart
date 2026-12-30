@@ -95,6 +95,8 @@ void main() {
       final result = PayrollCalculator.calculateDetailed(input(basic: 100000000));
       expect(result.insurablePay, 100000000);
       expect(result.employeeInsurance, 7000000);
+      expect(result.employerSocialInsurance, 20000000);
+      expect(result.unemploymentInsurance, 3000000);
       expect(result.employerInsurance, 23000000);
     });
 
@@ -130,6 +132,12 @@ void main() {
         shift: PayrollShiftType.morningEvening,
       ));
       expect(result.insurablePay, 30000000 + result.overtimePay + result.nightPremium + result.fridayPremium + result.shiftPremium);
+    });
+
+    test('hourly wage basis uses the standard 30-day divisor', () {
+      final result30 = PayrollCalculator.calculateDetailed(input(basic: 30000000, days: 30));
+      final result31 = PayrollCalculator.calculateDetailed(input(basic: 30000000, days: 31));
+      expect(result31.hourlyWage, result30.hourlyWage);
     });
 
     test('non-shift night premium is 35 percent', () {
