@@ -153,6 +153,8 @@ class PayrollResult {
     required this.taxablePay,
     required this.employeeInsurance,
     required this.employerInsurance,
+    required this.employerSocialInsurance,
+    required this.unemploymentInsurance,
     required this.incomeTax,
     required this.otherDeductions,
     required this.netPay,
@@ -184,6 +186,8 @@ class PayrollResult {
   final int taxablePay;
   final int employeeInsurance;
   final int employerInsurance;
+  final int employerSocialInsurance;
+  final int unemploymentInsurance;
   final int incomeTax;
   final int otherDeductions;
   final int netPay;
@@ -203,7 +207,9 @@ class PayrollResult {
 
 abstract final class PayrollCalculator {
   static const employeeInsuranceRate = .07;
-  static const employerInsuranceRate = .23;
+  static const employerSocialInsuranceRate = .20;
+  static const unemploymentInsuranceRate = .03;
+  static const employerInsuranceRate = employerSocialInsuranceRate + unemploymentInsuranceRate;
   static const monthlyHoursFactor = 7.33;
 
   static double shiftRate(PayrollShiftType type) => switch (type) {
@@ -246,7 +252,7 @@ abstract final class PayrollCalculator {
     }
 
     final wageBasis = input.basicWage + input.seniorityAllowance;
-    final hourlyWage = (wageBasis / input.daysInMonth / monthlyHoursFactor).round();
+    final hourlyWage = (wageBasis / 30 / monthlyHoursFactor).round();
     final overtimePay = (hourlyWage * 1.4 * input.overtimeHours).round();
     final nightPremium = (hourlyWage * .35 * input.nightHours).round();
     final fridayPremium = (hourlyWage * .4 * input.fridayHours).round();
@@ -283,7 +289,9 @@ abstract final class PayrollCalculator {
     final insuranceCeiling = input.rules.insuranceCeilingForDays(input.daysInMonth);
     final insuranceBase = insurablePay < insuranceCeiling ? insurablePay : insuranceCeiling;
     final employeeInsurance = (insuranceBase * employeeInsuranceRate).round();
-    final employerInsurance = (insuranceBase * employerInsuranceRate).round();
+    final employerSocialInsurance = (insuranceBase * employerSocialInsuranceRate).round();
+    final unemploymentInsurance = (insuranceBase * unemploymentInsuranceRate).round();
+    final employerInsurance = employerSocialInsurance + unemploymentInsurance;
 
     // Under the tax circular, 2/7 of the employee's Social Security share
     // is deductible from salary income for tax calculation.
@@ -323,6 +331,8 @@ abstract final class PayrollCalculator {
       taxablePay: taxablePay,
       employeeInsurance: employeeInsurance,
       employerInsurance: employerInsurance,
+      employerSocialInsurance: employerSocialInsurance,
+      unemploymentInsurance: unemploymentInsurance,
       incomeTax: incomeTax,
       otherDeductions: input.otherDeductions,
       netPay: netPay,
