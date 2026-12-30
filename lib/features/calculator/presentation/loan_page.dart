@@ -23,7 +23,9 @@ class _LoanPageState extends State<LoanPage> {
     final principal = LoanCalculator.parseNumber(_principalController.text);
     final rate = LoanCalculator.parseNumber(_rateController.text);
     final monthsValue = LoanCalculator.parseNumber(_monthsController.text);
-    final fee = LoanCalculator.parseNumber(_feeController.text);
+    final fee = _feeController.text.trim().isEmpty
+        ? 0.0
+        : LoanCalculator.parseNumber(_feeController.text);
     if (principal == null || rate == null || monthsValue == null || fee == null ||
         monthsValue != monthsValue.roundToDouble()) {
       setState(() {
