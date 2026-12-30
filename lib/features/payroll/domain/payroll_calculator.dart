@@ -61,7 +61,7 @@ class PayrollRules {
     dailyMinimumWage: 554185,
     dailySeniority: 16667,
     monthlyFoodAllowance: 2200000,
-    monthlyHousingAllowance: 900000,
+    monthlyHousingAllowance: 3000000,
     monthlyMarriageAllowance: 500000,
     childAllowancePerChild: 1662555,
   );
@@ -275,7 +275,11 @@ abstract final class PayrollCalculator {
         input.housingAllowance +
         input.foodAllowance +
         input.marriageAllowance +
-        input.additionalInsurablePay;
+        input.additionalInsurablePay +
+        overtimePay +
+        nightPremium +
+        fridayPremium +
+        shiftPremium;
     final insuranceCeiling = input.rules.insuranceCeilingForDays(input.daysInMonth);
     final insuranceBase = insurablePay < insuranceCeiling ? insurablePay : insuranceCeiling;
     final employeeInsurance = (insuranceBase * employeeInsuranceRate).round();
